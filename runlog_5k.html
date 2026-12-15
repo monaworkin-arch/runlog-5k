@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24234f">
+<title>Runlog — Purple Run 5K</title>
+<style>
+:root{--ink:#24234f;--purple:#7968b8;--lav:#f0edfa;--bg:#f7f6fb;--muted:#77758a;--line:#e7e4f0;--white:#fff;--green:#267b59;--red:#b94a56}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#22213a;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#24234f,#6556a0);color:#fff;padding:25px 20px 30px;border-radius:0 0 25px 25px}
+.wrap{max-width:760px;margin:auto;padding:0 16px}
+.kicker{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;opacity:.8;font-weight:700}
+h1{font-size:29px;line-height:1.12;margin:8px 0 7px}header p{margin:0;color:#e7e3f6}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.pill{font-size:12px;padding:6px 10px;border:1px solid #ffffff55;border-radius:99px;background:#ffffff12}
+nav{display:flex;gap:7px;overflow:auto;padding:14px 0 4px;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{border:0;border-radius:12px;padding:10px 13px;background:#eae7f4;color:var(--ink);font-weight:700;white-space:nowrap}
+nav button.active{background:var(--ink);color:white}
+main{padding:12px 0 40px}.panel{display:none}.panel.active{display:block}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:17px;margin:0 0 13px;box-shadow:0 3px 12px #29204a08}
+h2{font-size:19px;margin:0 0 12px;color:var(--ink)}h3{font-size:15px;margin:0 0 5px;color:var(--ink)}
+.small{font-size:12px;color:var(--muted)}.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--lav);border-radius:14px;padding:12px}.stat strong{display:block;font-size:23px;color:var(--ink)}.stat span{font-size:11px;color:var(--muted)}
+.progress{height:9px;background:#ebe8f3;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--purple);width:0}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0}.day{min-width:52px;background:var(--lav);color:var(--ink);font-size:11px;font-weight:800;text-align:center;padding:8px 5px;border-radius:10px}
+.item .desc{flex:1}.tag{font-size:11px;color:var(--purple);font-weight:800}
+button.primary{background:var(--ink);color:white;border:0;border-radius:12px;padding:12px 16px;font-weight:700;width:100%;cursor:pointer}
+button.secondary{background:var(--lav);color:var(--ink);border:0;border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer}
+button.danger{background:#fff0f1;color:var(--red);border:0;border-radius:10px;padding:8px 10px}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #dcd8e8;border-radius:11px;background:white;font:inherit;color:#22213a}textarea{min-height:88px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{display:flex;flex-wrap:wrap;gap:7px}.choice label{margin:0;font-weight:500}.choice input{width:auto}.choice span{display:inline-block;padding:8px 10px;background:#f1eff7;border-radius:10px}
+.record{border-left:4px solid var(--purple);padding:10px 12px;background:#faf9fd;border-radius:0 12px 12px 0;margin:10px 0}
+.empty{text-align:center;padding:22px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 24px}
+.notice{background:#fff8e9;border:1px solid #f1dfb4;color:#72551a;border-radius:12px;padding:11px;font-size:12px;margin-bottom:12px}
+@media(min-width:600px){header{padding:34px 24px}.wrap{padding:0 22px}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">Personal running tracker</div>
+<h1>RUNLOG <span style="color:#d9cffd">5K</span></h1>
+<p>Perjalanan menuju Purple Run · 27 Desember 2026</p>
+<div class="pills"><span class="pill">Beginner friendly</span><span class="pill">Run / Walk</span><span class="pill">Target: finish safely</span></div>
+</div></header>
+<div class="wrap">
+<nav>
+<button class="active" data-tab="home">Ringkasan</button>
+<button data-tab="plan">Jadwal</button>
+<button data-tab="log">Catat lari</button>
+<button data-tab="feedback">Feedback</button>
+<button data-tab="history">Riwayat</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+<div class="card">
+<div class="small">RACE COUNTDOWN</div><h2 style="font-size:27px;margin:2px 0">27 Desember 2026</h2>
+<p class="muted" style="margin:0">Fokus: konsisten, nyaman, dan sampai garis finish.</p>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="small" id="progressText">Belum ada sesi tercatat.</div>
+</div>
+<div class="stats">
+<div class="stat"><strong id="totalRuns">0</strong><span>SESI LARI</span></div>
+<div class="stat"><strong id="totalSets">0</strong><span>TOTAL SET</span></div>
+<div class="stat"><strong id="totalKm">—</strong><span>TOTAL KM</span></div>
+</div>
+<div class="card" style="margin-top:13px">
+<h2>Latihan berikutnya</h2><div id="nextSession"></div>
+<button class="primary" onclick="switchTab('log')">Catat sesi latihan</button>
+</div>
+<div class="card"><h2>Pengingat penting</h2>
+<ul style="padding-left:19px;margin:0"><li>Warm-up 5–7 menit, cool-down 5–8 menit.</li><li>Lari dengan effort nyaman; jangan mengejar pace.</li><li>Hentikan sesi jika muncul nyeri tajam atau nyeri yang mengubah cara berjalan.</li></ul>
+</div>
+</section>
+<section id="plan" class="panel">
+<div class="card"><h2>Week 3 · 14–20 Desember</h2><p class="small">Jadwal yang sudah disesuaikan: mulai lari Selasa karena kondisi kaki normal.</p><div id="schedule"></div></div>
+<div class="notice">Jika tubuh terasa belum pulih, turunkan intensitas atau istirahat. Jadwal ini panduan latihan, bukan kewajiban untuk memaksakan diri.</div>
+</section>
+<section id="log" class="panel">
+<div class="card"><h2>Catat latihan lari</h2><p class="small">Isi setelah selesai sesi. Kolom jarak dan durasi boleh dikosongkan kalau tidak mengukurnya.</p>
+<form id="runForm">
+<label for="runDate">Tanggal latihan</label><input id="runDate" type="date" required>
+<div class="row"><div><label for="runType">Jenis sesi</label><select id="runType"><option>Run / Walk</option><option>Easy run</option><option>Recovery walk</option><option>Race / Event</option><option>Lainnya</option></select></div><div><label for="sets">Set selesai</label><input id="sets" type="number" min="0" max="50" placeholder="Contoh: 8"></div></div>
+<div class="row"><div><label for="runMinutes">Durasi (menit)</label><input id="runMinutes" type="number" min="0" step="1" placeholder="Opsional"></div><div><label for="distance">Jarak (km)</label><input id="distance" type="number" min="0" step=".01" placeholder="Opsional"></div></div>
+<label for="pattern">Pola interval</label><input id="pattern" placeholder="Contoh: lari 1,5 mnt + jalan 2 mnt">
+<label for="pace">Pace (opsional)</label><input id="pace" placeholder="Contoh: 10:30 min/km">
+<label for="runNotes">Catatan latihan</label><textarea id="runNotes" placeholder="Contoh: cuaca panas, rute datar, napas terasa nyaman..."></textarea>
+<button class="primary" type="submit" style="margin-top:15px">Simpan latihan</button>
+</form></div>
+</section>
+<section id="feedback" class="panel">
+<div class="card"><h2>Feedback setelah latihan</h2><p class="small">Laporan ini membantu menentukan apakah sesi berikutnya perlu dipertahankan, dinaikkan, atau dikurangi.</p>
+<form id="feedbackForm">
+<label for="fbDate">Tanggal sesi</label><input id="fbDate" type="date" required>
+<label>Bagaimana napas kamu?</label><div class="choice"><label><span><input type="radio" name="breath" value="Nyaman" required> Nyaman</span></label><label><span><input type="radio" name="breath" value="Agak ngos-ngosan"> Agak ngos-ngosan</span></label><label><span><input type="radio" name="breath" value="Sangat berat"> Sangat berat</span></label></div>
+<label>Bagaimana stamina selama latihan?</label><div class="choice"><label><span><input type="radio" name="stamina" value="Masih kuat" required> Masih kuat</span></label><label><span><input type="radio" name="stamina" value="Cukup terkuras"> Cukup terkuras</span></label><label><span><input type="radio" name="stamina" value="Kehabisan tenaga"> Kehabisan tenaga</span></label></div>
+<label>Kondisi kaki dan lutut?</label><div class="choice"><label><span><input type="radio" name="legs" value="Normal" required> Normal</span></label><label><span><input type="radio" name="legs" value="Pegal otot"> Pegal otot</span></label><label><span><input type="radio" name="legs" value="Tidak nyaman"> Tidak nyaman</span></label><label><span><input type="radio" name="legs" value="Nyeri"> Nyeri</span></label></div>
+<label>Seberapa berat sesi ini?</label><select id="effort"><option value="1">1 — Sangat ringan</option><option value="2">2 — Ringan</option><option value="3" selected>3 — Sedang</option><option value="4">4 — Berat</option><option value="5">5 — Sangat berat</option></select>
+<label for="fbNotes">Catatan tambahan</label><textarea id="fbNotes" placeholder="Misalnya: set yang berhasil, bagian yang terasa sulit, kondisi cuaca, atau hal lain."></textarea>
+<button class="primary" type="submit" style="margin-top:15px">Simpan feedback</button>
+</form></div>
+</section>
+<section id="history" class="panel">
+<div class="card"><h2>Riwayat latihan</h2><div id="runHistory"></div></div>
+<div class="card"><h2>Riwayat feedback</h2><div id="feedbackHistory"></div></div>
+<div class="card"><button class="secondary" onclick="exportData()">Export data (JSON)</button> <button class="danger" onclick="clearData()">Hapus semua data</button><p class="small">Data tersimpan di browser/perangkat ini. Export berkala sebagai cadangan.</p></div>
+</section>
+</main>
+<footer>RUNLOG 5K · Data disimpan lokal di perangkat ini.</footer>
+</div>
+<script>
+const plan=[
+{date:"2026-12-15",day:"SEL",title:"Run / Walk 1",detail:"Lari 1,5 menit + jalan 2 menit × 8 set",kind:"run"},
+{date:"2026-12-16",day:"RAB",title:"Rest / Active rest",detail:"Jalan santai atau mobility ringan",kind:"rest"},
+{date:"2026-12-17",day:"KAM",title:"Strength ringan",detail:"15–20 menit: glute bridge, calf raises, chair squat, bird dog, dead bug",kind:"strength"},
+{date:"2026-12-18",day:"JUM",title:"Rest",detail:"Istirahat atau stretching ringan",kind:"rest"},
+{date:"2026-12-19",day:"SAB",title:"Run / Walk 2",detail:"Lari 2 menit + jalan 2 menit × 7 set",kind:"run"},
+{date:"2026-12-20",day:"MIN",title:"Recovery walk",detail:"Jalan santai 20–30 menit atau full rest",kind:"rest"},
+{date:"2026-12-21",day:"SEN",title:"Rest",detail:"Pemulihan",kind:"rest"}
+];
+const getRuns=()=>JSON.parse(localStorage.getItem("runlog_runs")||"[]");
+const getFbs=()=>JSON.parse(localStorage.getItem("runlog_feedback")||"[]");
+const saveRuns=x=>localStorage.setItem("runlog_runs",JSON.stringify(x));
+const saveFbs=x=>localStorage.setItem("runlog_feedback",JSON.stringify(x));
+const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});
+function switchTab(id){document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));if(id==="home"||id==="history"||id==="plan")render();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+function render(){
+ const runs=getRuns(),fbs=getFbs(),sets=runs.reduce((a,b)=>a+(Number(b.sets)||0),0),kms=runs.reduce((a,b)=>a+(Number(b.distance)||0),0);
+ document.getElementById("totalRuns").textContent=runs.length;document.getElementById("totalSets").textContent=sets;document.getElementById("totalKm").textContent=kms?kms.toFixed(1):"—";
+ document.getElementById("progressBar").style.width=Math.min(100,runs.length/6*100)+"%";document.getElementById("progressText").textContent=runs.length+" sesi tercatat · target awal 6 sesi latihan";
+ const next=plan.find(p=>!runs.some(r=>r.date===p.date&&r.type==="Run / Walk"));
+ document.getElementById("nextSession").innerHTML=next?`<div class="item"><div class="day">${next.day}<br>${next.date.slice(8)}</div><div class="desc"><h3>${next.title}</h3><div class="small">${next.detail}</div></div></div>`:'<p class="muted">Belum ada sesi berikutnya di jadwal ini.</p>';
+ document.getElementById("schedule").innerHTML=plan.map(p=>`<div class="item"><div class="day">${p.day}<br>${p.date.slice(8)}</div><div class="desc"><h3>${p.title}</h3><div class="small">${p.detail}</div></div><span class="tag">${p.kind==="run"?"LARI":p.kind==="strength"?"STRENGTH":"REST"}</span></div>`).join("");
+ document.getElementById("runHistory").innerHTML=runs.length?runs.slice().reverse().map(r=>`<div class="record"><b>${fmt(r.date)} · ${r.type}</b><div class="small">${r.sets||0} set · ${r.duration||"—"} menit · ${r.distance||"—"} km</div><div class="small">${r.pattern||""} ${r.pace?"· Pace "+r.pace:""}</div><div>${r.notes||""}</div></div>`).join(""):'<div class="empty">Belum ada latihan yang dicatat.</div>';
+ document.getElementById("feedbackHistory").innerHTML=fbs.length?fbs.slice().reverse().map(f=>`<div class="record"><b>${fmt(f.date)}</b><div class="small">Napas: ${f.breath} · Stamina: ${f.stamina} · Kaki/lutut: ${f.legs} · Effort: ${f.effort}/5</div><div>${f.notes||""}</div></div>`).join(""):'<div class="empty">Belum ada feedback.</div>';
+}
+document.getElementById("runDate").value=new Date().toISOString().slice(0,10);document.getElementById("fbDate").value=new Date().toISOString().slice(0,10);
+document.getElementById("runForm").addEventListener("submit",e=>{e.preventDefault();const r={date:runDate.value,type:runType.value,sets:sets.value,duration:runMinutes.value,distance:distance.value,pattern:pattern.value,pace:pace.value,notes:runNotes.value};const a=getRuns();a.push(r);saveRuns(a);e.target.reset();runDate.value=new Date().toISOString().slice(0,10);alert("Latihan tersimpan! Isi feedback juga supaya sesi berikutnya bisa dievaluasi.");switchTab("history");});
+document.getElementById("feedbackForm").addEventListener("submit",e=>{e.preventDefault();const f={date:fbDate.value,breath:new FormData(e.target).get("breath"),stamina:new FormData(e.target).get("stamina"),legs:new FormData(e.target).get("legs"),effort:effort.value,notes:fbNotes.value};const a=getFbs();a.push(f);saveFbs(a);e.target.reset();fbDate.value=new Date().toISOString().slice(0,10);alert("Feedback tersimpan.");switchTab("history");});
+function exportData(){const data={runs:getRuns(),feedback:getFbs()};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="runlog-5k-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function clearData(){if(confirm("Hapus semua catatan latihan dan feedback dari perangkat ini?")){localStorage.removeItem("runlog_runs");localStorage.removeItem("runlog_feedback");render()}}
+render();
+</script>
+</body></html>
